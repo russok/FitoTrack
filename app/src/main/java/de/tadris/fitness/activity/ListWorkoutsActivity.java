@@ -74,6 +74,11 @@ public class ListWorkoutsActivity extends FitoTrackActivity implements WorkoutAd
         findViewById(R.id.workoutListRecordHiking).setOnClickListener(v -> startRecording(WorkoutType.HIKING));
         findViewById(R.id.workoutListRecordCycling).setOnClickListener(v -> startRecording(WorkoutType.CYCLING));
         findViewById(R.id.workoutListEnter).setOnClickListener(v -> startEnterWorkoutActivity());
+        requestNotificationPermission();
+        findViewById(R.id.workoutListPlanRoute).setOnClickListener(v -> {
+            menu.close(true);
+            new Handler().postDelayed(() -> startActivity(new Intent(this, RoutePlannerActivity.class)), 300);
+        });
 
         checkFirstStart();
 
@@ -151,6 +156,11 @@ public class ListWorkoutsActivity extends FitoTrackActivity implements WorkoutAd
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+
+        if (id == R.id.actionOpenRoutePlanner) {
+            startActivity(new Intent(this, RoutePlannerActivity.class));
+            return true;
+        }
 
         if (id == R.id.actionOpenSettings) {
             startActivity(new Intent(this, SettingsActivity.class));

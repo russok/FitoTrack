@@ -1,5 +1,7 @@
 # FitoTrack
 
+**FitoTrack: Open-Source, AI-Powered, Privacy-First Fitness.**
+
 FitoTrack is a mobile app for logging and viewing your workouts. Whether you're running, cycling or hiking, FitoTrack will show you the most important information, with detailed charts and statistics. It is open-source and completely ad-free.
 
 <p align="center">
@@ -19,6 +21,11 @@ FitoTrack is a mobile app for logging and viewing your workouts. Whether you're 
 - **Track workouts.** Choose the type of sport you would like to track and just start running, cycling or hiking, for example. You can see the general information right below the map on the tracking screen.
 - **View your workouts.** View general information such as date, time, duration, distance, speed and pace. See your route on a map. Work out your level of performance from the speed diagram.
 - **Open-Source.** There is neither advertivesment nor tracking, and the source code is open and licensed under the GPLv3.
+- **Offline Route Planner (new).** Tap the map to add waypoints and compute routes completely offline using your own recorded GPS track graph, or a direct fallback. Save routes locally (Room) and export them as GPX `<rte>`. See [docs/OFFLINE_ROUTING.md](docs/OFFLINE_ROUTING.md) for the architecture and the GraphHopper OSM PBF plug-in path.
+
+## Building
+
+Open the project in Android Studio with JDK 17 and Android SDK 35 (AGP 8.7.3 / Gradle 8.9), then run the `testDebugUnitTest` Gradle task (Android Studio will generate the Gradle wrapper on first sync).
 
 Please see the [Userguide](https://codeberg.org/jannis/FitoTrack/wiki/How-to-use) if you have any problems.
 
