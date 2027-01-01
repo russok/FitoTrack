@@ -175,4 +175,31 @@
     <string name="theme">Theme</string>
     <string name="hintRestart">Please restart the app to apply changes</string>
     <string name="noComment">No comment</string>
+
+    <!-- Offline route planning -->
+    <string name="appTagline">Open-Source, AI-Powered, Privacy-First Fitness</string>
+    <string name="routePlanner">Offline Route Planner</string>
+    <string name="routePlannerHint">Tap the map to add waypoints. Routes are computed completely offline.</string>
+    <string name="routePlannerNoRoute">No route yet</string>
+    <string name="routePlannerBuild">Build Route</string>
+    <string name="routePlannerUndo">Undo</string>
+    <string name="routePlannerClear">Clear</string>
+    <string name="routePlannerModeGraph">Track Graph</string>
+    <string name="routePlannerModeDirect">Direct</string>
+    <string name="routePlannerLoad">Load Route</string>
+    <string name="routePlannerExport">Export GPX</string>
+    <string name="routePlannerSaveTitle">Save planned route</string>
+    <string name="routePlannerNameHint">Route name</string>
+    <string name="routePlannerDefaultName">Planned Route</string>
+    <string name="routePlannerSaved">Route saved offline</string>
+    <string name="routePlannerNoSaved">No saved routes yet</string>
+    <string name="routePlannerDeleteTitle">Delete a saved route</string>
+    <string name="routePlannerWaypoints">%1$d waypoint(s)</string>
+    <string name="routePlannerGraphReady">%1$d offline track nodes</string>
+    <string name="routePlannerGraphEmpty">Record workouts to build a street-level offline graph</string>
+    <string name="routePlannerNeedTwoPoints">Add at least two waypoints first</string>
+    <string name="routePlannerBuildFirst">Build a route first</string>
+    <string name="routePlannerGraphFailed">No offline track connection found; switching to direct route</string>
+    <string name="routePlannerBuildFailed">Could not compute a route</string>
+    <string name="routePlannerExportFailed">Could not export the route as GPX</string>
 </resources>

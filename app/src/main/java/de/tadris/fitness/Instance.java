@@ -105,6 +105,27 @@ public class Instance {
                             database.endTransaction();
                         }
                     }
+                }, new Migration(3, 4) {
+                    @Override
+                    public void migrate(@NonNull SupportSQLiteDatabase database) {
+                        try {
+                            database.beginTransaction();
+
+                            database.execSQL("CREATE TABLE IF NOT EXISTS `planned_route` (" +
+                                    "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                                    "`name` TEXT, " +
+                                    "`workoutType` TEXT, " +
+                                    "`created` INTEGER NOT NULL, " +
+                                    "`distance` INTEGER NOT NULL, " +
+                                    "`estimatedDuration` INTEGER NOT NULL, " +
+                                    "`points` TEXT, " +
+                                    "`engine` TEXT)");
+
+                            database.setTransactionSuccessful();
+                        } finally {
+                            database.endTransaction();
+                        }
+                    }
                 })
                 .allowMainThreadQueries()
                 .build();

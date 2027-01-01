@@ -22,7 +22,8 @@ package de.tadris.fitness.data;
 import androidx.room.Database;
 import androidx.room.RoomDatabase;
 
-@Database(version = 3, entities = {Workout.class, WorkoutSample.class})
+@Database(version = 4, entities = {Workout.class, WorkoutSample.class, PlannedRoute.class}, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract WorkoutDao workoutDao();
+    public abstract PlannedRouteDao plannedRouteDao();
 }

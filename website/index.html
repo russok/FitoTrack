@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitoTrack: Open-Source, AI-Powered, Privacy-First Fitness</title>
+  <style>
+    :root {
+      --primary: #0a7d5a;
+      --primary-dark: #075c42;
+      --accent: #ff7a1a;
+      --bg: #0f1514;
+      --surface: #182220;
+      --text: #e9f2ef;
+      --muted: #9fb3ad;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6vw;
+      border-bottom: 1px solid #22302c;
+    }
+    .brand { font-weight: 700; font-size: 1.2rem; color: var(--primary); }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--text); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      padding: 70px 6vw;
+    }
+    .badge {
+      display: inline-block;
+      background: #12332a;
+      color: #6ee7b7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.15; margin-bottom: 18px; }
+    h1 span { color: var(--primary); }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 560px; }
+    .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-ghost { border: 1px solid #2c3d38; color: var(--text); }
+
+    /* Phone mockup */
+    .phone {
+      justify-self: center;
+      width: 290px;
+      height: 580px;
+      background: #000;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+    }
+    .screen {
+      background: var(--surface);
+      border-radius: 28px;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .screen-top {
+      background: var(--primary);
+      padding: 16px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    .map {
+      flex: 1;
+      background: #1c2b27;
+      position: relative;
+    }
+    .map svg { width: 100%; height: 100%; }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 8px;
+      background: #121c1a;
+      font-size: 0.8rem;
+    }
+    .stats b { display: block; font-size: 1rem; color: var(--text); }
+    .stats span { color: var(--muted); }
+    .screen-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px;
+    }
+    .screen-actions div {
+      background: #23332f;
+      border-radius: 8px;
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 0.72rem;
+      color: var(--text);
+    }
+    .screen-actions .on { background: var(--primary); }
+
+    section { padding: 60px 6vw; }
+    section h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 30px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid #22302c;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card .icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .card h3 { margin-bottom: 8px; font-size: 1.05rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #2a2f1a;
+      color: #e6d27a;
+    }
+    .tag.done { background: #12332a; color: #6ee7b7; }
+
+    .roadmap { background: #121a18; }
+    .steps { list-style: none; max-width: 720px; }
+    .steps li {
+      padding: 14px 0 14px 28px;
+      border-left: 2px solid #2c3d38;
+      position: relative;
+      color: var(--muted);
+    }
+    .steps li::before {
+      content: "";
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      position: absolute;
+      left: -7px; top: 20px;
+    }
+    .steps li.todo::before { background: #33453f; }
+    .steps b { color: var(--text); }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #22302c;
+    }
+    .note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #7b8f89;
+      padding: 10px 6vw 0;
+    }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .lead { margin: 0 auto; }
+      .cta { justify-content: center; }
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">FitoTrack</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="https://github.com/anshumanubhadiya/FitoTrack">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="badge">Personal build · v5.1 preview</span>
+      <h1>FitoTrack: <span>Open-Source, AI-Powered, Privacy-First</span> Fitness.</h1>
+      <p class="lead">
+        Track runs, rides and hikes, plan routes fully offline using your own
+        recorded tracks, and keep your data on your phone.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#features">Explore features</a>
+        <a class="btn btn-ghost" href="#roadmap">See roadmap</a>
+      </div>
+    </div>
+
+    <!-- Phone mockup of the Offline Route Planner -->
+    <div class="phone">
+      <div class="screen">
+        <div class="screen-top">
+          <span>Route Planner</span>
+          <span>Track Graph</span>
+        </div>
+        <div class="map">
+          <svg viewBox="0 0 260 300" preserveAspectRatio="xMidYMid slice" aria-label="Route preview">
+            <!-- faint street grid -->
+            <g stroke="#2a3d38" stroke-width="2" fill="none">
+              <path d="M0 60 H260"/><path d="M0 130 H260"/><path d="M0 210 H260"/>
+              <path d="M70 0 V300"/><path d="M170 0 V300"/>
+              <path d="M0 250 L260 90" stroke-width="1.5"/>
+            </g>
+            <!-- recorded tracks (grey) -->
+            <g stroke="#4c6660" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M30 240 L70 210 L70 130 L170 130 L230 70"/>
+              <path d="M70 130 L40 60"/>
+            </g>
+            <!-- planned route (orange) -->
+            <path d="M30 240 L70 210 L70 130 L170 130 L230 70"
+                  stroke="#ff7a1a" stroke-width="6" fill="none"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- waypoints -->
+            <circle cx="30" cy="240" r="9" fill="#2ecc71" stroke="#fff" stroke-width="2"/>
+            <circle cx="170" cy="130" r="7" fill="#3498db" stroke="#fff" stroke-width="2"/>
+            <circle cx="230" cy="70" r="9" fill="#e74c3c" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="stats">
+          <div><b>4.8 km</b><span>Distance</span></div>
+          <div><b>26 min</b><span>Est. time</span></div>
+          <div><b>3</b><span>Waypoints</span></div>
+        </div>
+        <div class="screen-actions">
+          <div class="on">Build</div>
+          <div>Undo</div>
+          <div>Clear</div>
+          <div>Save</div>
+          <div>Load</div>
+          <div>Export GPX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">Design preview only. This is a static mockup, not a screenshot of the running app.</p>
+
+  <section id="features">
+    <h2>Features</h2>
+    <p class="sub">Strava-style premium ideas, built open-source and offline-first.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🗺️</div>
+        <h3>Offline Route Planner</h3>
+        <p>Tap the map to add waypoints. Routes follow your own recorded GPS tracks, with a direct-line fallback.</p>
+        <span class="tag done">MVP 1 · In progress</span>
+      </div>
+      <div class="card">
+        <div class="icon">💾</div>
+        <h3>Saved Routes</h3>
+        <p>Save planned routes on-device in a local database and export them as GPX for your watch or other apps.</p>
+        <span class="tag done">MVP 1 · In progress</span>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Workout Analytics</h3>
+        <p>Distance, pace, speed, elevation and calories per workout, with charts and route maps.</p>
+        <span class="tag done">Available</span>
+      </div>
+      <div class="card">
+        <div class="icon">🤖</div>
+        <h3>Weekly AI Summary</h3>
+        <p>A short motivational message based on your weekly stats. Privacy-first, with on-device processing planned.</p>
+        <span class="tag">MVP 2 · Planned</span>
+      </div>
+      <div class="card">
+        <div class="icon">⌚</div>
+        <h3>Wearable Sync</h3>
+        <p>Import workouts from Garmin, Samsung and other watches through Google Health Connect.</p>
+        <span class="tag">Planned</span>
+      </div>
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Privacy First</h3>
+        <p>No ads and no tracking. Your data stays on your device. Optional encrypted backup is planned.</p>
+        <span class="tag done">Available</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="roadmap">
+    <h2>Roadmap</h2>
+    <p class="sub">What is done and what comes next.</p>
+    <ul class="steps">
+      <li><b>Modern build:</b> AGP 8.7, Gradle 8.9, Android 15 SDK, Room 2.6.</li>
+      <li><b>MVP 1 · Offline route planning:</b> track-graph routing, saved routes, GPX export.</li>
+      <li class="todo"><b>Offline basemaps:</b> Mapsforge vector maps and GraphHopper routing from OSM extracts.</li>
+      <li class="todo"><b>MVP 2 · Weekly AI Summary:</b> FastAPI and LangGraph backend, with an on-device baseline.</li>
+      <li class="todo"><b>Health Connect:</b> import Garmin, Samsung and Apple Watch data.</li>
+      <li class="todo"><b>Optional encrypted sync:</b> Supabase or Firebase backup, client-side encrypted.</li>
+    </ul>
+  </section>
+
+  <footer>
+    FitoTrack: Open-Source, AI-Powered, Privacy-First Fitness. · GPLv3
+  </footer>
+
+</body>
+</html>
