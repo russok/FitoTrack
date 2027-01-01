@@ -25,7 +25,7 @@ FitoTrack is a mobile app for logging and viewing your workouts. Whether you're 
 
 ## Building
 
-Open the project in Android Studio with JDK 17 and Android SDK 35 (AGP 8.7.3 / Gradle 8.9), then run the `testDebugUnitTest` Gradle task (Android Studio will generate the Gradle wrapper on first sync).
+Open the project in Android Studio with JDK 17 and Android SDK 35 (AGP 8.7.3 / Gradle 8.9), then run the `testDebugUnitTest` Gradle task. The repository does not yet include `gradle-wrapper.jar`; generate it once with a local Gradle 8.9 install via `gradle wrapper --gradle-version 8.9`.
 
 Please see the [Userguide](https://codeberg.org/jannis/FitoTrack/wiki/How-to-use) if you have any problems.
 
